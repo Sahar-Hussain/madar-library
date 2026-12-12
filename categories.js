@@ -1,7 +1,3 @@
-
-JavaScript
-Categories
- · JS
 const CATEGORIES_STORAGE_KEY = "madar_categories_data";
 const BOOKS_STORAGE_KEY = "madar_books_data";
 
