@@ -114,13 +114,14 @@ function getCategoriesData() {
 }
 
 function getBooksData() {
-    const saved = localStorage.getItem(BOOKS_STORAGE_KEY);
-    if (!saved) return [];
+    let books = [];
     try {
-        return JSON.parse(saved);
+        books = JSON.parse(localStorage.getItem(BOOKS_STORAGE_KEY)) || [];
     } catch (err) {
-        return [];
+        books = [];
     }
+    if (books.length) return books;
+    return typeof MADAR_DEFAULT_BOOKS !== "undefined" ? [...MADAR_DEFAULT_BOOKS] : [];
 }
 
 function renderBooksForCategory(category) {
