@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مَدار | حول مَدار</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="about.css">
+</head>
+<body>
+
+    <div class="space-bg"></div>
+
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="brand-logo">
+                <span class="logo-orbit"></span>
+                <span>مَدار</span>
+            </a>
+
+            <nav class="nav-tabs" id="navTabs">
+                <a href="index.html" class="tab-link" data-tab="home">الرئيسية</a>
+                <a href="categories.html" class="tab-link" data-tab="categories">الأقسام</a>
+                <a href="gifts.html" class="tab-link" data-tab="gifts">هدايا</a>
+                <a href="about.html" class="tab-link active" data-tab="about">حول مدار</a>
+                <a href="contact.html" class="tab-link" data-tab="contact">تواصل معنا</a>
+            </nav>
+
+            <a href="login.html" class="nav-cta-btn" id="authNavBtn">تسجيل الدخول</a>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="page-header">
+            <h1>حول مَدار</h1>
+            <p>مساحة معرفية تجمع بين عمق الكتاب، ترتيب الأقسام، ولمسة الهدايا المميزة</p>
+        </section>
+
+        <section class="about-hero-card">
+            <span class="about-badge">نبذة عن المكتبة</span>
+            <h2>لماذا سُمّيت مَدار؟</h2>
+            <p>
+                «مَدار» منصة ومكتبة تعنى بتنظيم رحلة القراءة والاطلاع في مسارات واضحة ومترابطة؛ حيث يدور كل كتاب وفكرة ضمن مداره المعرفي المناسب ليصل القارئ إلى ما يبحث عنه بسهولة وهدوء. نجمع بين تنوّع الأقسام المعرفية وتجربة اقتناء راقية تمنح القارئ هدايا عملية وملهمة ترافقه في رحلته مع الكتب.
+            </p>
+        </section>
+
+        <!-- قسم الفيديو في واجهة حول مدار -->
+        <section class="about-media-card">
+            <h2>تعرف على مدار</h2>
+
+            <div class="about-video-box" style="width: 100%; aspect-ratio: 16 / 9; height: auto; max-height: none; overflow: hidden; border-radius: 14px; background: #070d1a;">
+                <video controls preload="metadata" style="width: 100%; height: 100%; max-height: none; object-fit: contain; display: block; background: #070d1a;">
+                    <source src="assets/videos/madar_video_v4.mp4" type="video/mp4">
+                    متصفحك لا يدعم تشغيل الفيديو.
+                </video>
+            </div>
+        </section>
+
+        <section class="pillars-grid">
+            <article class="pillar-card">
+                <div class="pillar-title-box">رؤيتنا</div>
+                <p>جعل الكتاب رفيقاً يومياً منظماً وملهم القارئ في كل مرحلة معرفية.</p>
+            </article>
+
+            <article class="pillar-card">
+                <div class="pillar-title-box">أقسامنا</div>
+                <p>تنظيم واضح يسهّل الوصول إلى الكتب والمجالات المختلفة دون تشتيت.</p>
+            </article>
+
+            <article class="pillar-card">
+                <div class="pillar-title-box">هدايا مَدار</div>
+                <p>هدايا مختارة بعناية ومرتبطة بقيمة الفاتورة لتكمل متعة القراءة والتدوين.</p>
+            </article>
+        </section>
+    </main>
+
+    <script>
+        (function () {
+            const authBtn = document.getElementById("authNavBtn");
+            if (!authBtn) return;
+            const raw = localStorage.getItem("madar_current_user");
+            const user = raw ? JSON.parse(raw) : null;
+            if (user && user.role === "admin") {
+                authBtn.textContent = "لوحة الأدمن";
+                authBtn.href = "admin.html";
+            } else if (user) {
+                authBtn.textContent = `مرحباً، ${user.username}`;
+                authBtn.href = "login.html";
+            }
+        })();
+    </script>
+
+</body>
+</html>

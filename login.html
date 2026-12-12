@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مَدار | تسجيل الدخول والحساب</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; font-family: "Cairo", sans-serif; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: radial-gradient(circle at top, #17284a 0%, #091020 75%);
+            color: #f8fafc;
+        }
+        .navbar {
+            background: rgba(9, 16, 32, 0.92);
+            border-bottom: 1px solid rgba(245, 196, 81, 0.25);
+            padding: 14px 24px;
+        }
+        .nav-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .brand-logo {
+            color: #f5c451;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 1.35rem;
+        }
+        .nav-links {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            color: #e2e8f0;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+        .nav-cta-btn {
+            background: linear-gradient(135deg, #f7d06b, #d49622);
+            color: #0c1426 !important;
+            padding: 8px 18px;
+            border-radius: 999px;
+            font-weight: 800;
+            text-decoration: none;
+        }
+        .page-wrap {
+            max-width: 960px;
+            margin: 36px auto;
+            padding: 0 18px 48px;
+        }
+        .auth-card, .profile-card {
+            background: rgba(15, 25, 48, 0.88);
+            border: 1px solid rgba(245, 196, 81, 0.35);
+            border-radius: 18px;
+            padding: 28px;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+        }
+        .mode-switch {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 22px;
+        }
+        .mode-btn {
+            flex: 1;
+            padding: 10px;
+            border-radius: 10px;
+            border: 1px solid rgba(245, 196, 81, 0.35);
+            background: transparent;
+            color: #f8fafc;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .mode-btn.active {
+            background: linear-gradient(135deg, #f7d06b, #d49622);
+            color: #0c1426;
+            border-color: transparent;
+        }
+        .form-group { margin-bottom: 16px; }
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 700;
+            color: #f7d06b;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 11px 14px;
+            border-radius: 10px;
+            border: 1px solid rgba(148, 163, 184, 0.35);
+            background: rgba(9, 16, 32, 0.85);
+            color: #fff;
+            font-size: 0.95rem;
+        }
+        .submit-btn, .secondary-btn, .danger-btn {
+            padding: 10px 18px;
+            border-radius: 10px;
+            border: none;
+            font-weight: 800;
+            cursor: pointer;
+        }
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #f7d06b, #d49622);
+            color: #0c1426;
+            font-size: 1rem;
+        }
+        .secondary-btn {
+            background: rgba(245, 196, 81, 0.16);
+            color: #f7d06b;
+            border: 1px solid rgba(245, 196, 81, 0.4);
+        }
+        .danger-btn {
+            background: rgba(239, 68, 68, 0.18);
+            color: #fca5a5;
+            border: 1px solid rgba(239, 68, 68, 0.4);
+        }
+        .msg-box {
+            margin-top: 14px;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-weight: 700;
+            display: none;
+        }
+        .msg-box.error { display: block; background: rgba(239, 68, 68, 0.18); color: #fecaca; }
+        .msg-box.success { display: block; background: rgba(34, 197, 94, 0.18); color: #bbf7d0; }
+        .profile-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap;
+            border-bottom: 1px solid rgba(245, 196, 81, 0.25);
+            padding-bottom: 18px;
+            margin-bottom: 22px;
+        }
+        .books-list {
+            display: grid;
+            gap: 12px;
+            margin-top: 14px;
+        }
+        .book-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            background: rgba(9, 16, 32, 0.72);
+            border: 1px solid rgba(245, 196, 81, 0.2);
+            border-radius: 12px;
+            padding: 12px 16px;
+            flex-wrap: wrap;
+        }
+        .summary-bar {
+            margin-top: 18px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(245, 196, 81, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="brand-logo">مَدار</a>
+            <nav class="nav-links">
+                <a href="index.html">الرئيسية</a>
+                <a href="categories.html">الأقسام</a>
+                <a href="gifts.html">هدايا</a>
+                <a href="about.html">حول مدار</a>
+                <a href="contact.html">تواصل معنا</a>
+            </nav>
+            <a href="login.html" class="nav-cta-btn" id="authNavBtn">تسجيل الدخول</a>
+        </div>
+    </header>
+
+    <main class="page-wrap">
+        <!-- بطاقة تسجيل الدخول / إنشاء حساب -->
+        <section class="auth-card" id="authBox">
+            <div class="mode-switch">
+                <button type="button" class="mode-btn active" id="tabLoginBtn">تسجيل الدخول</button>
+                <button type="button" class="mode-btn" id="tabRegisterBtn">إنشاء حساب جديد</button>
+            </div>
+
+            <form id="authForm">
+                <div class="form-group hidden" id="nameGroup">
+                    <label for="fullNameInput">الاسم الكامل</label>
+                    <input type="text" id="fullNameInput" placeholder="اكتب اسمك الكامل">
+                </div>
+
+                <div class="form-group">
+                    <label for="emailInput">البريد الإلكتروني</label>
+                    <input type="email" id="emailInput" placeholder="example@madar.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="passwordInput">كلمة المرور</label>
+                    <input type="password" id="passwordInput" placeholder="••••••••" required>
+                </div>
+
+                <button type="submit" class="submit-btn" id="submitAuthBtn">دخول إلى الحساب</button>
+                <div class="msg-box" id="authMessage"></div>
+            </form>
+        </section>
+
+        <!-- بطاقة الحساب النشط والكتب المضافة -->
+        <section class="profile-card hidden" id="profileBox">
+            <div class="profile-header">
+                <div>
+                    <h2 id="profileName" style="margin: 0 0 4px; color: #f7d06b;"></h2>
+                    <div id="profileEmail" style="color: #cbd5e1; font-size: 0.92rem;"></div>
+                </div>
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <a href="categories.html" class="secondary-btn" style="text-decoration: none;">متابعة التسوق</a>
+                    <button type="button" class="danger-btn" id="logoutBtn">تسجيل الخروج</button>
+                </div>
+            </div>
+
+            <h3 style="margin: 0 0 8px;">الكتب المضافة إلى حسابك (<span id="booksCount">0</span>)</h3>
+            <div class="books-list" id="accountBooksList"></div>
+
+            <div class="summary-bar">
+                <div style="font-weight: 800; font-size: 1.05rem;">
+                    المجموع الكلي: <span id="totalPrice" style="color: #f7d06b;">0</span>
+                </div>
+                <button type="button" class="secondary-btn" id="clearCartBtn">تفريغ قائمة الكتب</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="madar-auth.js"></script>
+    <script>
+        (function () {
+            let mode = "login";
+            const tabLoginBtn = document.getElementById("tabLoginBtn");
+            const tabRegisterBtn = document.getElementById("tabRegisterBtn");
+            const nameGroup = document.getElementById("nameGroup");
+            const fullNameInput = document.getElementById("fullNameInput");
+            const emailInput = document.getElementById("emailInput");
+            const passwordInput = document.getElementById("passwordInput");
+            const submitAuthBtn = document.getElementById("submitAuthBtn");
+            const authForm = document.getElementById("authForm");
+            const authMessage = document.getElementById("authMessage");
+            const authBox = document.getElementById("authBox");
+            const profileBox = document.getElementById("profileBox");
+            const logoutBtn = document.getElementById("logoutBtn");
+            const clearCartBtn = document.getElementById("clearCartBtn");
+
+            function showMsg(text, isError) {
+                authMessage.textContent = text;
+                authMessage.className = "msg-box " + (isError ? "error" : "success");
+            }
+
+            function setMode(nextMode) {
+                mode = nextMode;
+                authMessage.className = "msg-box";
+                authMessage.textContent = "";
+                if (mode === "login") {
+                    tabLoginBtn.classList.add("active");
+                    tabRegisterBtn.classList.remove("active");
+                    nameGroup.classList.add("hidden");
+                    fullNameInput.required = false;
+                    submitAuthBtn.textContent = "دخول إلى الحساب";
+                } else {
+                    tabRegisterBtn.classList.add("active");
+                    tabLoginBtn.classList.remove("active");
+                    nameGroup.classList.remove("hidden");
+                    fullNameInput.required = true;
+                    submitAuthBtn.textContent = "إنشاء حساب ودخول";
+                }
+            }
+
+            function renderAccountView() {
+                const user = madarGetCurrentUser();
+                madarSyncNavbarAccount();
+
+                if (!user) {
+                    authBox.classList.remove("hidden");
+                    profileBox.classList.add("hidden");
+                    return;
+                }
+
+                authBox.classList.add("hidden");
+                profileBox.classList.remove("hidden");
+
+                document.getElementById("profileName").textContent = "الحساب: " + user.fullName;
+                document.getElementById("profileEmail").textContent = user.email;
+
+                const cart = Array.isArray(user.cart) ? user.cart : [];
+                const totalCount = cart.reduce((acc, item) => acc + (item.qty || 1), 0);
+                const totalAmount = cart.reduce((acc, item) => acc + ((Number(item.price) || 0) * (item.qty || 1)), 0);
+
+                document.getElementById("booksCount").textContent = String(totalCount);
+                document.getElementById("totalPrice").textContent = totalAmount.toLocaleString();
+
+                const listEl = document.getElementById("accountBooksList");
+                listEl.innerHTML = "";
+
+                if (!cart.length) {
+                    listEl.innerHTML = '<div style="color:#94a3b8; padding:12px 0;">لا توجد كتب مضافة في حسابك حالياً. اذهب إلى الأقسام لإضافة كتب.</div>';
+                    return;
+                }
+
+                cart.forEach(item => {
+                    const row = document.createElement("div");
+                    row.className = "book-item";
+                    row.innerHTML = `
+                        <div>
+                            <div style="font-weight:800; color:#fff;">${item.title}</div>
+                            <div style="color:#cbd5e1; font-size:0.88rem;">
+                                ${item.author ? item.author + " • " : ""}العدد: ${item.qty || 1}
+                                ${Number(item.price) > 0 ? " • السعر: " + Number(item.price).toLocaleString() : ""}
+                            </div>
+                        </div>
+                        <button type="button" class="danger-btn" data-remove-id="${item.id}">حذف</button>
+                    `;
+                    row.querySelector("[data-remove-id]").addEventListener("click", () => {
+                        madarRemoveBookFromAccount(item.id);
+                        renderAccountView();
+                    });
+                    listEl.appendChild(row);
+                });
+            }
+
+            tabLoginBtn.addEventListener("click", () => setMode("login"));
+            tabRegisterBtn.addEventListener("click", () => setMode("register"));
+
+            authForm.addEventListener("submit", (e) => {
+                e.preventDefault();
+                const res = mode === "login"
+                    ? madarLoginUser({ email: emailInput.value, password: passwordInput.value })
+                    : madarRegisterUser({
+                        fullName: fullNameInput.value,
+                        email: emailInput.value,
+                        password: passwordInput.value
+                    });
+
+                if (!res.ok) {
+                    showMsg(res.message, true);
+                    return;
+                }
+
+                showMsg(res.message, false);
+                renderAccountView();
+            });
+
+            logoutBtn.addEventListener("click", () => {
+                madarLogoutUser();
+                authForm.reset();
+                renderAccountView();
+            });
+
+            clearCartBtn.addEventListener("click", () => {
+                madarClearAccountCart();
+                renderAccountView();
+            });
+
+            renderAccountView();
+        })();
+    </script>
+</body>
+</html>

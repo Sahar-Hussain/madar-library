@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مَدار | الأقسام</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="categories.css">
+</head>
+<body>
+
+    <div class="space-bg"></div>
+
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="brand-logo">
+                <span class="logo-orbit"></span>
+                <span>مَدار</span>
+            </a>
+
+            <nav class="nav-tabs" id="navTabs">
+                <a href="index.html" class="tab-link">الرئيسية</a>
+                <a href="categories.html" class="tab-link active">الأقسام</a>
+                <a href="gifts.html" class="tab-link">هدايا</a>
+                <a href="about.html" class="tab-link">حول مدار</a>
+                <a href="contact.html" class="tab-link">تواصل معنا</a>
+            </nav>
+
+            <a href="login.html" class="nav-cta-btn" id="authNavBtn">تسجيل الدخول</a>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="page-header">
+            <h1>أقسام مكتبة مَدار</h1>
+            <p>اختر التصنيف الرئيسي لاستعراض تصنيفاته الفرعية والكتب المتوفرة فيه</p>
+        </section>
+
+        <section class="main-categories-grid" id="mainCategoriesGrid"></section>
+
+        <section class="subcategories-panel" id="subcategoriesPanel" aria-live="polite">
+            <div class="panel-top">
+                <h2 id="selectedCategoryTitle"></h2>
+                <button type="button" class="close-panel-btn" id="closePanelBtn">إغلاق</button>
+            </div>
+            <div class="subcategories-grid" id="subcategoriesGrid"></div>
+
+            <div class="category-books-section" id="categoryBooksSection">
+                <h3 class="category-books-heading">الكتب المتوفرة في هذا القسم</h3>
+                <div class="subcategories-grid" id="categoryBooksGrid"></div>
+            </div>
+        </section>
+    </main>
+    <script src="madar-auth.js"></script> 
+    <script src="categories.js"></script>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة إدارة مَدار | الأدمن</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <div class="space-bg"></div>
+
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="brand-logo">
+                <span class="logo-orbit"></span>
+                <span>مَدار — الإدارة</span>
+            </a>
+
+            <nav class="nav-tabs">
+                <a href="index.html" class="tab-link">الرئيسية</a>
+                <a href="categories.html" class="tab-link">الأقسام</a>
+                <a href="gifts.html" class="tab-link">هدايا</a>
+                <a href="about.html" class="tab-link">حول مدار</a>
+                <a href="contact.html" class="tab-link">تواصل معنا</a>
+            </nav>
+
+            <button type="button" class="nav-cta-btn" id="adminLogoutBtn">تسجيل خروج الأدمن</button>
+        </div>
+    </header>
+
+    <main class="admin-container">
+        <section class="admin-header">
+            <h1>لوحة تحكم إدارة مكتبة مَدار</h1>
+            <p>إضافة الكتب وحذفها، تحديث صور الهدايا وصور الواجهة الرئيسية، وإدارة فيديو الواجهة الرئيسية.</p>
+        </section>
+
+        <div class="admin-grid">
+            <!-- إضافة كتاب جديد -->
+            <section class="admin-panel-card">
+                <h2>➕ إضافة كتاب جديد</h2>
+                <form id="addBookForm" class="admin-form">
+                    <div class="form-group">
+                        <label for="bookTitleInput">عنوان الكتاب</label>
+                        <input type="text" id="bookTitleInput" placeholder="مثال: تاريخ موجز للزمن" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="bookAuthorInput">المؤلف</label>
+                        <input type="text" id="bookAuthorInput" placeholder="مثال: ستيفن هوكينج" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="bookCategorySelect">القسم الرئيسي</label>
+                        <select id="bookCategorySelect" required></select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="bookSubcategorySelect">التصنيف الفرعي</label>
+                        <select id="bookSubcategorySelect" required></select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="bookPagesInput">عدد الصفحات (اختياري)</label>
+                        <input type="text" id="bookPagesInput" placeholder="مثال: 240">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="bookPriceInput">السعر</label>
+                        <input type="text" id="bookPriceInput" placeholder="مثال: 15,000 د.ع" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="bookDetailsInput">نبذة / تفاصيل الكتاب (اختياري)</label>
+                        <textarea id="bookDetailsInput" rows="3" placeholder="وصف مختصر للكتاب..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="bookImageInput">صورة الغلاف (مسار مثل assets/books/b1.jpg أو رابط أو رفع ملف)</label>
+                        <input type="text" id="bookImageInput" placeholder="assets/books/book1.jpg">
+                        <input type="file" id="bookImageFile" accept="image/*" style="margin-top: 8px;">
+                    </div>
+
+                    <button type="submit" class="admin-btn">حفظ الكتاب</button>
+                    <p class="admin-msg" id="addBookMsg"></p>
+                </form>
+            </section>
+
+            <!-- تحديث صور الواجهة الرئيسية والهدايا -->
+            <div class="admin-side-stack">
+                <section class="admin-panel-card">
+                    <h2>🖼️ تحديث غلاف كتاب في الواجهة الرئيسية</h2>
+                    <form id="heroCoverForm" class="admin-form">
+                        <div class="form-group">
+                            <label for="heroBookSelect">اختر الكتاب المداري</label>
+                            <select id="heroBookSelect">
+                                <option value="hb-right">الكتاب الأيمن</option>
+                                <option value="hb-center">الكتاب الأوسط</option>
+                                <option value="hb-left">الكتاب الأيسر</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="heroCustomTitleInput">عنوان مخصص (اختياري)</label>
+                            <input type="text" id="heroCustomTitleInput" placeholder="اتركه فارغاً للإبقاء على العنوان الحالي">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="heroCoverUrlInput">مسار أو رابط صورة الغلاف</label>
+                            <input type="text" id="heroCoverUrlInput" placeholder="assets/hero/cover1.jpg">
+                            <input type="file" id="heroCoverFile" accept="image/*" style="margin-top: 8px;">
+                        </div>
+
+                        <button type="submit" class="admin-btn">تحديث الغلاف</button>
+                        <p class="admin-msg" id="heroCoverMsg"></p>
+                    </form>
+                </section>
+
+                <section class="admin-panel-card">
+                    <h2>🎁 تحديث صورة هدية</h2>
+                    <form id="giftImageForm" class="admin-form">
+                        <div class="form-group">
+                            <label for="giftSelect">اختر الهدية</label>
+                            <select id="giftSelect"></select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="giftImageUrlInput">مسار أو رابط صورة الهدية</label>
+                            <input type="text" id="giftImageUrlInput" placeholder="assets/gifts/gift1.jpg">
+                            <input type="file" id="giftImageFile" accept="image/*" style="margin-top: 8px;">
+                        </div>
+
+                        <button type="submit" class="admin-btn">تحديث صورة الهدية</button>
+                        <p class="admin-msg" id="giftImageMsg"></p>
+                    </form>
+                </section>
+
+                <section class="admin-panel-card">
+                    <h2>🎬 فيديو الواجهة الرئيسية</h2>
+                    <form id="heroVideoForm" class="admin-form">
+                        <div class="form-group">
+                            <label for="heroVideoTitleInput">عنوان الفيديو (اختياري)</label>
+                            <input type="text" id="heroVideoTitleInput" placeholder="مثال: جولة داخل مكتبة مَدار">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="heroVideoUrlInput">مسار أو رابط الفيديو (MP4)</label>
+                            <input type="text" id="heroVideoUrlInput" placeholder="assets/videos/intro.mp4" required>
+                        </div>
+
+                        <div class="admin-actions-row">
+                            <button type="submit" class="admin-btn">حفظ الفيديو</button>
+                            <button type="button" class="admin-btn danger-btn" id="clearHeroVideoBtn">إزالة الفيديو</button>
+                        </div>
+                        <p class="admin-msg" id="heroVideoMsg"></p>
+                    </form>
+                </section>
+            </div>
+        </div>
+
+        <!-- قائمة الكتب المضافة -->
+        <section class="admin-panel-card admin-books-section">
+            <h2>📚 الكتب المضافة حالياً</h2>
+            <div id="adminBooksList" class="admin-books-list"></div>
+        </section>
+    </main>
+
+    <script src="admin.js"></script>
+</body>
+</html>
