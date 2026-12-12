@@ -124,7 +124,7 @@ function getBooksData() {
     return typeof MADAR_DEFAULT_BOOKS !== "undefined" ? [...MADAR_DEFAULT_BOOKS] : [];
 }
 
-function renderBooksForCategory(category) {
+function renderBooksForCategory(category, subName) {
     const booksGrid = document.getElementById("categoryBooksGrid");
     if (!booksGrid) return;
 
@@ -133,7 +133,7 @@ function renderBooksForCategory(category) {
         const catMatch =
             (b.categoryId && b.categoryId === category.id) ||
             (b.category && b.category === category.title);
-        return catMatch;
+        return catMatch && (!subName || b.subcategory === subName);
     });
 
     booksGrid.innerHTML = "";
@@ -219,6 +219,16 @@ function openCategoryPanel(category, btnEl) {
             <div class="sub-title">${sub.name}</div>
             <div class="sub-desc">${sub.desc || ""}</div>
         `;
+        subCard.style.cursor = "pointer";
+        subCard.tabIndex = 0;
+        const showSub = () => {
+            subGrid.querySelectorAll(".sub-card").forEach(c => c.style.outline = "");
+            subCard.style.outline = "2px solid var(--gold-light)";
+            renderBooksForCategory(category, sub.name);
+            document.getElementById("categoryBooksSection").scrollIntoView({ behavior: "smooth", block: "start" });
+        };
+        subCard.addEventListener("click", showSub);
+        subCard.addEventListener("keydown", e => { if (e.key === "Enter") showSub(); });
         subGrid.appendChild(subCard);
     });
 
